@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Explorer</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" type="image/png" href="C:\Users\User\Desktop\Computer Science\Web Development I\Final Project\fptry5\iconlogo.png">
+
+  
+</head>
+<body>
+
+  <header id="slideshowHeader">
+    <div class="slideshow-container">
+      <div class="slide">
+        <img src="city1.jpg" style="width:100%;">
+      </div>
+      <div class="slide">
+        <img src="city2.jpg" style="width:100%;">
+      </div>
+
+      <div class="slide">
+        <img src="citybg.jpg" style="width:100%;">
+      </div>
+
+      <div class="slide">
+        <img src="city4.jpg" style="width:100%;">
+      </div>
+
+      <div class="text-overlay">
+        <h1>City Explorers</h1>
+        <p>Explore The World</p>
+      </div>
+    </div>
+    
+  </header>
+
+<nav>
+  <ul>
+    <li><a href="#" onclick="showCities('all', event); return false;">All Cities</a></li>
+    <li class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Categories</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="showCities('Capital', event); return false;">Capital Cities</a>
+            <a href="#" onclick="showCities('Coastal', event); return false;">Coastal Cities</a>
+            <a href="#" onclick="showCities('Historical', event); return false;">Historical Cities</a>
+        </div>
+    </li>
+    <li><a href="#" onclick="openAddCityModal(event); return false;">Add City</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+    <li>    
+      <div class="search">
+          <input type="text" id="searchInput" placeholder="Search cities...">
+          <button type="submit" onclick="searchCities()" class="searchButton">
+              <i class="fa fa-search"></i>
+          </button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div id="citiesList"></div>
+</div>
+
+<div id="editCityModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeEditCityModal()">&times;</span>
+    <h2>Edit City</h2>
+    <form id="editCityForm">
+      <input type="hidden" id="editCityIndex">
+      <label for="editCityName">Name:</label>
+      <input type="text" id="editCityName" required>
+      <label for="editCityCountry">Country:</label>
+      <input type="text" id="editCityCountry" required>
+      <label for="editCityPopulation">Population:</label>
+      <input type="number" id="editCityPopulation" required>
+      <label for="editCityLandmarks">Landmarks:</label>
+      <input type="text" id="editCityLandmarks" required>
+      <label for="editCityDescription">Description:</label>
+      <textarea id="editCityDescription" required></textarea>
+      <label for="editCityImageUrl">Image URL:</label>
+      <input type="text" id="editCityImageUrl" required>
+      <label for="editCityCategory">Category:</label>
+      <input type="text" id="editCityCategory" required>
+      <button type="button" onclick="saveEditedCity()">Save</button>
+    </form>
+  </div>
+</div>
+
+
+<div id="addCityModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAddCityModal()">&times;</span>
+    <h2>Add New City</h2>
+    <form id="addCityForm">
+      <label for="cityName">Name:</label>
+      <input type="text" id="cityName" required><br>
+      
+      <label for="cityCountry">Country:</label>
+      <input type="text" id="cityCountry" required><br>
+      
+      <label for="cityPopulation">Population:</label>
+      <input type="number" id="cityPopulation" required><br>
+      
+      <label for="cityLandmarks">Landmarks:</label>
+      <textarea id="cityLandmarks" rows="4" required></textarea>
+      
+      <label for="cityDescription">Description:</label>
+      <textarea id="cityDescription" rows="4" required></textarea>
+      
+      <label for="cityImage">Image URL:</label>
+      <input type="text" id="cityImageUrl" required><br>
+
+      <label for="cityCategory">Category:</label>
+      <select id="cityCategory">
+          <option value="Capital">Capital</option>
+          <option value="Coastal">Coastal</option>
+          <option value="Historical">Historical</option>
+      </select><br>
+      
+      
+      <button type="button" onclick="addCity()">Add City</button>
+    </form>
+  </div>
+</div>
+
+<form class="form22" id="contact">
+  <section class="contact-page-section">
+    <div class="container">
+        <div class="inner-container">
+            <div class="row">
+                <div class="form-column column">
+                    <div class="contact-form">
+                        <form method="post" action="sendemail.php" id="contact-form">
+                            <div class="row">
+                                <div>
+                                    <input type="text" name="name" placeholder="Name" required>
+                                    <input type="text" name="subject" placeholder="Subject" required>
+                                    <input type="email" name="email" placeholder="Email" required>
+                                    <input type="text" name="phone" placeholder="Phone" required>
+                                    <textarea type="textarea" name="message" rows="8" placeholder="Message" required></textarea>
+                                    <button type="submit">Send Now</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="info-column column">
+                    <h2>Contact Info</h2>
+                    <ul class="list-info">
+                        <li>Worldwide Locations</li>
+                        <li>We'd love to hear from you! Please reach out with any questions you might have.</li>
+                        <li>cityexplorer@gmail.com</li>
+                        <li>1-234-567-890<br>1-234-567-890</li>
+                    </ul>
+                    <ul class="social-icon-four">
+                        <li class="follow">Follow on: </li>
+                        <li>
+                          <img src="img/insta.png" alt="Instagram">
+                          <a href="#">Instagram</a>
+                        </li>
+                        <li>
+                          <img src="img/xxx.png" alt="Twitter">
+                          <a href="#">Twitter</a>
+                        </li>
+                        <li>
+                          <img src="img/google.png" alt="Google+">
+                          <a href="#">Google+</a>
+                        </li>
+                        <li>
+                          <img src="img/pinterest.png" alt="Pinterest">
+                          <a href="#">Pinterest</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+</form>
+
+<script src="java.js"></script>
+<script src="https://kit.fontawesome.com/10785dd742.js" crossorigin="anonymous"></script>
+
+</body>
+</html>
